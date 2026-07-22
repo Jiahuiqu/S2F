@@ -1,0 +1,37 @@
+seed: 0
+gpu_id: 0
+dataset:
+  name: 2012houston
+  path: ./datasets/2012houston
+  HSI_data: HSI_data.mat
+  HSI_data_key: HSI_data
+  LiDAR_data: LiDAR_data.mat
+  LiDAR_data_key: LiDAR_data
+  gt: All_Label.mat
+  gt_key: All_Label
+  patchsize: 11
+  train_ratio: 10
+  super_num: 500
+pretrain:
+  batch_size: 1024
+  channels: 64
+  layers_com: 1
+  layers_spe: 2
+  lr: 0.001
+  epochs: 200
+train:
+  batch_size: 1024
+  channels: 128
+  in_layers: 2
+  out_layers: 1
+  lr: 0.001
+  epochs: 100
+  sample_k: 10
+  in_k: 0.85
+  k: 0.55
+test:
+  batch_size: 128
+path:
+  model_save_path: model
+  result_save_path: result
+  log_save_path: log
